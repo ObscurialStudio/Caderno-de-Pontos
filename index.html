@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Caderno de Pontos • Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #050807;
+  --panel: rgba(18, 24, 22, 0.75);
+  --panel-solid:#0f1413;
+  --muted: #b9c4bf;
+  --accent: #3fd28b; /* verde elegante */
+  --accent-soft: rgba(63,210,139,0.15);
+  --white: #ffffff;
+  --radius: 14px;
+  --gap: 14px;
+  --blur: 14px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(63,210,139,0.08), transparent 40%),
+    radial-gradient(800px 500px at 90% 10%, rgba(63,210,139,0.05), transparent 45%),
+    linear-gradient(180deg,#020403,#070b09);
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:24px;
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+  display:flex;
+  gap:10px;
+  padding:12px;
+  background: rgba(5,8,7,0.8);
+  backdrop-filter: blur(var(--blur));
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.tab{
+  flex:0 0 auto;
+  padding:10px 16px;
+  border-radius:999px;
+  background:transparent;
+  color:var(--muted);
+  font-weight:600;
+  border:1px solid rgba(255,255,255,0.06);
+  cursor:pointer;
+  transition:all 220ms ease;
+}
+
+.tab:hover{
+  border-color:var(--accent-soft);
+  color:var(--white);
+}
+
+.tab.active{
+  background: linear-gradient(180deg, rgba(63,210,139,0.18), rgba(63,210,139,0.08));
+  color:var(--white);
+  border-color: rgba(63,210,139,0.35);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* ================= CONTAINER ================= */
+.container{
+  padding:16px;
+  display:flex;
+  gap:var(--gap);
+  flex-direction:column;
+  max-width:960px;
+  margin:0 auto;
+}
+
+/* ================= CARD ================= */
+.card{
+  background: var(--panel);
+  backdrop-filter: blur(var(--blur));
+  border-radius: var(--radius);
+  padding:16px;
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* ================= SELECTS ================= */
+.select-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.select-row select{
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+
+  width:100%;
+  background-color:#050807;
+  background-image:
+    linear-gradient(180deg,#050807,#030504),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233fd28b'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:
+    0 0,
+    right 12px center;
+  background-size:
+    100% 100%,
+    18px;
+
+  color:#cfe9dc;
+  border:1px solid rgba(63,210,139,0.35);
+  padding:12px 40px 12px 14px;
+  border-radius:12px;
+  font-weight:600;
+  transition:all 200ms ease;
+}
+
+/* hover / focus */
+.select-row select:hover{
+  border-color:var(--accent);
+}
+
+.select-row select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(63,210,139,0.2);
+}
+
+/* ================= DROPDOWN ================= */
+
+/* força tema escuro no Chrome / Edge */
+.select-row select{
+  color-scheme: dark;
+}
+
+/* opções */
+.select-row select option{
+  background:#050807;
+  color:#cfe9dc;
+  font-weight:500;
+}
+
+/* option selecionada */
+.select-row select option:checked{
+  background:#0f2f1f;
+  color:#3fd28b;
+}
+
+/* ================= INPUTS ================= */
+input[type="text"],
+textarea{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg,#050807,#030504);
+  color:var(--white);
+  font-size:15px;
+  line-height:1.5;
+  transition:all 200ms ease;
+}
+
+textarea{
+  min-height:200px;
+  resize:vertical;
+}
+
+input:focus,
+textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow: 0 0 0 3px rgba(63,210,139,0.18);
+}
+
+/* ================= ACTIONS ================= */
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:14px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:11px 18px;
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid rgba(255,255,255,0.08);
+  font-weight:700;
+  cursor:pointer;
+  transition:all 200ms ease;
+}
+
+.btn:hover{
+  color:var(--white);
+  border-color:var(--accent-soft);
+}
+
+.btn.primary{
+  background: linear-gradient(180deg,#46e39a,#2fbf7c);
+  color:#03150d;
+  border:none;
+  box-shadow: 0 10px 26px rgba(63,210,139,0.35);
+}
+
+.btn.primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(63,210,139,0.45);
+}
+
+/* ================= LIST ================= */
+.list-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:8px;
+}
+
+.saved-item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:14px;
+  border:1px solid rgba(255,255,255,0.06);
+  transition:all 220ms ease;
+}
+
+.saved-item:hover{
+  transform: translateY(-2px);
+  border-color: rgba(63,210,139,0.25);
+}
+
+.saved-item h4{
+  margin:0;
+  font-size:15px;
+  color:var(--accent);
+}
+
+.saved-item .meta{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.saved-item p{
+  margin-top:10px;
+  color:#e4efe9;
+  white-space:pre-wrap;
+  overflow:hidden;
+  max-height:4.5em;
+  line-height:1.5;
+  transition:max-height 260ms ease;
+}
+
+.saved-item p.expanded{
+  max-height:300vh;
+}
+
+.item-actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+/* ================= SMALL TEXT ================= */
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ================= PANEL TRANSITION ================= */
+.panel-view{
+  position:relative;
+  min-height:90px;
+}
+
+.view{
+  position:absolute;
+  inset:0;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.view.hidden{
+  opacity:0;
+  transform: translateY(10px) scale(0.985);
+  pointer-events:none;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width:560px){
+  .select-row{
+    flex-direction:column;
+  }
+
+  .actions{
+    justify-content:space-between;
+  }
+
+  .topbar{
+    padding:10px;
+  }
+
+  .tab{
+    padding:8px 12px;
+    font-size:14px;
+  }
+}
+
+/* ================= HEADER ================= */
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:28px 16px 14px;
+  text-align:center;
+
+  background:
+    radial-gradient(900px 280px at 50% -20%, rgba(63,210,139,0.18), transparent 45%);
+}
+
+.app-header h1{
+  margin:0;
+  font-size:35px;
+  font-weight:800;
+  letter-spacing:-0.6px;
+  color:#eaf7f1;
+}
+
+@media (max-width:560px){
+  .app-header h1{
+    font-size:24px;
+  }
+}
+
+
+
+
+
+</style>
+
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Caderno de Pontos</h1>
+</header>
+
+<!-- Top tabs -->
+<div class="topbar" role="tablist" aria-label="Menu">
+  <button class="tab active" id="tabEditor" role="tab">Editor</button>
+  <button class="tab" id="tabCaderno" role="tab">Caderno de Pontos</button>
+</div>
+
+<div class="container">
+  <!-- Editor view + Caderno view (we'll swap with JS) -->
+  <div class="panel-view" style="min-height:220px;">
+
+    <!-- Editor -->
+    <section id="viewEditor" class="view">
+      <div class="card" style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div class="small">Selecione a Aba / Sub aba</div>
+          <div class="small" id="currentPath">Seção: —</div>
+        </div>
+
+        <div class="select-row" style="margin-top:10px;">
+          <select id="mainSelect" aria-label="Aba"></select>
+          <select id="subSelect" aria-label="SubAba" style="display:none"></select>
+        </div>
+
+        <input type="text" id="titleInput" placeholder="Título" aria-label="Título" />
+        <textarea id="bodyInput" placeholder="Escreva aqui..." aria-label="Corpo do ponto"></textarea>
+
+        <div class="actions">
+          <button class="btn" id="newBtn">Novo</button>
+          <button class="btn primary" id="saveBtn">Salvar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Caderno -->
+    <section id="viewCaderno" class="view hidden" aria-hidden="true">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div class="small">Selecione a Aba / Sub aba </div>
+          <div class="small" id="currentPath2">Seção: —</div>
+        </div>
+
+        <div class="select-row" style="margin-top:10px;">
+          <select id="mainSelectList" aria-label="Aba (lista)"></select>
+          <select id="subSelectList" aria-label="SubAba (lista)" style="display:none"></select>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button class="btn" id="exportVisibleBtn">Exportar Aba</button>
+          <button class="btn" id="refreshBtn">Atualizar Sistema</button>
+        </div>
+
+        <div class="list-card" id="savedList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script type="module">
+/* Firebase v10 (modular) */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-database.js";
+
+/* ===== CONFIG FIREBASE: mantenha a sua config ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyB14W4fP1HzQvglojai5mcK96ga_u-p0GI",
+  authDomain: "projeto-area-artistica.firebaseapp.com",
+  databaseURL: "https://projeto-area-artistica-default-rtdb.firebaseio.com",
+  projectId: "projeto-area-artistica",
+  storageBucket: "projeto-area-artistica.appspot.com",
+  messagingSenderId: "561604278068",
+  appId: "1:561604278068:web:43b9846f5279a1d85f1761"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* ===== NAV CONFIG ===== */
+const NAV = [
+  { id: 'abertura', label: 'Abertura' },
+  { id: 'defumacao', label: 'Defumação' },
+  { id: 'desobsessao', label: 'Desobsessão' },
+  { id: 'firmeza', label: 'Firmeza' },
+  { id: 'fechamento', label: 'Fechamento' },
+  { id: 'hinos', label: 'Hinos' },
+  { id: 'linhas', label: 'Linhas', subs: ['Exu','Pombagira','Exu Mirim','Caboclo','Malandro','Boidadeiro','Preto Velho','Ere','Cigano','Marinheiro','Baiano'] },
+  { id: 'subida_linhas', label: 'Subida (Linhas)', subs: ['Exu','Pombagira','Exu Mirim','Caboclo','Malandro','Boidadeiro','Preto Velho','Ere','Cigano','Marinheiro','Baiano'] },
+  { id: 'orixas', label: 'Órixas', subs: ['Oxalá','Iemanjá','Oxum','Iansã','Oxossi','Ogum','Xangô','Nanã','Obaluae','Oxumarê','Logun Edé','Ossain','Ewá','Ibeji'] },
+  { id: 'subida_orixas', label: 'Subida (Órixas)', subs: ['Oxalá','Iemanjá','Oxum','Iansã','Oxossi','Ogum','Xangô','Nanã','Obaluae','Oxumarê','Logun Edé','Ossain','Ewá','Ibeji'] },
+  { id: 'yoruba', label: 'Yorubá' }
+];
+
+/* ===== elements ===== */
+const tabEditor = document.getElementById('tabEditor');
+const tabCaderno = document.getElementById('tabCaderno');
+const viewEditor = document.getElementById('viewEditor');
+const viewCaderno = document.getElementById('viewCaderno');
+
+const mainSelect = document.getElementById('mainSelect');
+const subSelect = document.getElementById('subSelect');
+const titleInput = document.getElementById('titleInput');
+const bodyInput = document.getElementById('bodyInput');
+const newBtn = document.getElementById('newBtn');
+const saveBtn = document.getElementById('saveBtn');
+
+const mainSelectList = document.getElementById('mainSelectList');
+const subSelectList = document.getElementById('subSelectList');
+const savedList = document.getElementById('savedList');
+const exportVisibleBtn = document.getElementById('exportVisibleBtn');
+const refreshBtn = document.getElementById('refreshBtn');
+
+const currentPath = document.getElementById('currentPath');
+const currentPath2 = document.getElementById('currentPath2');
+
+/* ===== state ===== */
+let current = 'abertura';
+let currentSub = null;
+let editingId = null;
+
+/* helper: slug for firebase path */
+function slug(s){ return String(s).replace(/\s+/g,'_').toLowerCase(); }
+
+/* populate selects */
+function populateMainSelects(){
+  mainSelect.innerHTML = '';
+  mainSelectList.innerHTML = '';
+  NAV.forEach(n=>{
+    const o = document.createElement('option'); o.value = n.id; o.textContent = n.label;
+    mainSelect.appendChild(o);
+    const o2 = o.cloneNode(true);
+    mainSelectList.appendChild(o2);
+  });
+  mainSelect.value = current;
+  mainSelectList.value = current;
+  updateSubSelects();
+  updateCurrentPaths();
+}
+
+/* update subSelect (editor) and subSelectList (caderno) */
+function updateSubSelects(){
+  const node = NAV.find(n=>n.id===current);
+  if(node && node.subs){
+    subSelect.style.display = 'block';
+    subSelect.innerHTML = '';
+    node.subs.forEach(s=>{
+      const o = document.createElement('option'); o.value = s; o.textContent = s;
+      subSelect.appendChild(o);
+    });
+    // sync list select
+    subSelectList.style.display = 'block';
+    subSelectList.innerHTML = '';
+    node.subs.forEach(s=>{
+      const o = document.createElement('option'); o.value = s; o.textContent = s;
+      subSelectList.appendChild(o);
+    });
+    // try preserve chosen sub
+    if(currentSub){ subSelect.value = currentSub; subSelectList.value = currentSub; }
+    else { subSelect.selectedIndex = 0; subSelectList.selectedIndex = 0; currentSub = subSelect.value; }
+  } else {
+    subSelect.style.display = 'none';
+    subSelectList.style.display = 'none';
+    currentSub = null;
+  }
+  updateCurrentPaths();
+}
+
+/* update path text */
+function updateCurrentPaths(){
+  const n = NAV.find(x=>x.id===current);
+  const label = n ? n.label + (currentSub ? ' — ' + currentSub : '') : '—';
+  currentPath.textContent = 'Seção: ' + label;
+  currentPath2.textContent = 'Seção: ' + label;
+}
+
+/* handle top tabs switching (fade/slide) */
+function showView(name){
+  if(name === 'editor'){
+    tabEditor.classList.add('active');
+    tabCaderno.classList.remove('active');
+    viewEditor.classList.remove('hidden');
+    viewCaderno.classList.add('hidden');
+    viewCaderno.setAttribute('aria-hidden','true');
+    viewEditor.removeAttribute('aria-hidden');
+  } else {
+    tabCaderno.classList.add('active');
+    tabEditor.classList.remove('active');
+    viewCaderno.classList.remove('hidden');
+    viewEditor.classList.add('hidden');
+    viewEditor.setAttribute('aria-hidden','true');
+    viewCaderno.removeAttribute('aria-hidden');
+    // refresh list when opening caderno
+    loadVisibleList();
+  }
+}
+
+/* add listeners to top tabs */
+tabEditor.addEventListener('click', ()=> showView('editor'));
+tabCaderno.addEventListener('click', ()=> showView('caderno'));
+
+/* change main select (editor) */
+mainSelect.addEventListener('change', ()=>{
+  current = mainSelect.value;
+  // sync list select
+  mainSelectList.value = current;
+  currentSub = null;
+  updateSubSelects();
+  updateCurrentPaths();
+});
+
+/* change sub select (editor) */
+subSelect.addEventListener('change', ()=>{
+  currentSub = subSelect.value || null;
+  // sync list select
+  if(subSelectList.style.display !== 'none'){
+    subSelectList.value = subSelect.value;
+  }
+  updateCurrentPaths();
+});
+
+/* change main select (list) */
+mainSelectList.addEventListener('change', ()=>{
+  current = mainSelectList.value;
+  mainSelect.value = current;
+  currentSub = null;
+  updateSubSelects();
+  loadVisibleList();
+});
+
+/* change sub select (list) */
+subSelectList.addEventListener('change', ()=>{
+  currentSub = subSelectList.value || null;
+  // sync editor subselect if visible
+  if(subSelect.style.display !== 'none') subSelect.value = currentSub;
+  updateCurrentPaths();
+  loadVisibleList();
+});
+
+/* new / clear editor */
+newBtn.addEventListener('click', ()=>{
+  editingId = null;
+  titleInput.value = '';
+  bodyInput.value = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* validate */
+function validateEditor(){
+  if(!titleInput.value.trim()){ alert('Adicione um título'); return false; }
+  if(!bodyInput.value.trim()){ alert('Adicione o conteúdo'); return false; }
+  return true;
+}
+
+/* get db ref for current selection */
+function dbRefForCurrent(){
+  if(currentSub) return ref(db, `caderno/${current}/${slug(currentSub)}`);
+  return ref(db, `caderno/${current}`);
+}
+
+/* save (create or update) */
+saveBtn.addEventListener('click', async ()=>{
+  if(!validateEditor()) return;
+  const data = { title: titleInput.value.trim(), body: bodyInput.value.trim(), createdAt: Date.now() };
+  if(editingId){
+    // update existing
+    const path = currentSub ? `caderno/${current}/${slug(currentSub)}/${editingId}` : `caderno/${current}/${editingId}`;
+    await update(ref(db, path), data);
+    alert('Atualizado!');
+    editingId = null;
+  } else {
+    await push(dbRefForCurrent(), data);
+    alert('Salvo!');
+  }
+  titleInput.value = '';
+  bodyInput.value = '';
+  if(viewCaderno.classList.contains('hidden')){ /* do nothing */ } else loadVisibleList();
+});
+
+/* listen to visible path and populate DB cache (we will query on demand for the visible path) */
+function listenPath(mainId, subLabel, onChange){
+  const path = subLabel ? `caderno/${mainId}/${slug(subLabel)}` : `caderno/${mainId}`;
+  onValue(ref(db, path), snap=>{
+    const data = snap.val() || {};
+    const arr = Object.keys(data).map(k=>({ id: k, ...data[k] }));
+    onChange(arr);
+  });
+}
+
+/* load and render visible list */
+let currentVisibleListener = null; // not strictly necessary with modular onValue but we'll rebind
+function loadVisibleList(){
+  // clear list
+  savedList.innerHTML = '';
+  // we attach onValue for the selected path and render
+  const node = NAV.find(n=>n.id === current);
+  const path = currentSub ? `caderno/${current}/${slug(currentSub)}` : `caderno/${current}`;
+  onValue(ref(db, path), snap=>{
+    const data = snap.val() || {};
+    const items = Object.keys(data).map(k=>({ id:k, ...data[k] })).sort((a,b)=>b.createdAt - a.createdAt);
+    renderSavedItems(items);
+  });
+}
+
+/* render saved items in the caderno view */
+function renderSavedItems(items){
+  savedList.innerHTML = '';
+  if(!items || items.length === 0){
+    const empty = document.createElement('div'); empty.className = 'small'; empty.textContent = 'Nenhum item salvo nesta seleção.';
+    savedList.appendChild(empty);
+    return;
+  }
+  items.forEach(it=>{
+    const el = document.createElement('div'); el.className = 'saved-item';
+    const h = document.createElement('h4'); h.textContent = it.title;
+    const meta = document.createElement('div'); meta.className = 'meta small'; meta.textContent = new Date(it.createdAt).toLocaleString();
+    const p = document.createElement('p'); p.textContent = it.body;
+    // actions
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const btnView = document.createElement('button'); btnView.className='btn'; btnView.textContent='Ver mais';
+    const btnEdit = document.createElement('button'); btnEdit.className='btn'; btnEdit.textContent='Editar';
+    const btnDelete = document.createElement('button'); btnDelete.className='btn'; btnDelete.textContent='Apagar';
+
+    // expand/collapse
+    let expanded = false;
+    btnView.addEventListener('click', ()=>{
+      expanded = !expanded;
+      if(expanded){
+        p.classList.add('expanded');
+        btnView.textContent = 'Ver menos';
+      } else {
+        p.classList.remove('expanded');
+        btnView.textContent = 'Ver mais';
+        // scroll a bit so user sees it collapsed (mobile)
+        el.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+    });
+
+    // edit -> load into editor and switch tab
+    btnEdit.addEventListener('click', ()=>{
+      editingId = it.id;
+      titleInput.value = it.title || '';
+      bodyInput.value = it.body || '';
+      // ensure editor knows which current/currentSub
+      if(currentSub && subSelect.style.display !== 'none'){
+        subSelect.value = currentSub;
+      }
+      mainSelect.value = current;
+      // show editor tab
+      showView('editor');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // delete
+    btnDelete.addEventListener('click', async ()=>{
+      if(!confirm('Apagar este item?')) return;
+      const node = NAV.find(n=>n.id===current);
+      const path = currentSub ? `caderno/${current}/${slug(currentSub)}/${it.id}` : `caderno/${current}/${it.id}`;
+      await remove(ref(db, path));
+    });
+
+    actions.appendChild(btnView);
+    actions.appendChild(btnEdit);
+    actions.appendChild(btnDelete);
+
+    el.appendChild(h);
+    el.appendChild(meta);
+    el.appendChild(p);
+    el.appendChild(actions);
+
+    savedList.appendChild(el);
+  });
+}
+
+/* EXPORT visible items to .doc (simple text-based doc) */
+exportVisibleBtn.addEventListener('click', async ()=>{
+  // get current visible items once (snapshot)
+  const path = currentSub ? `caderno/${current}/${slug(currentSub)}` : `caderno/${current}`;
+  onValue(ref(db, path), snap=>{
+    const data = snap.val() || {};
+    const items = Object.keys(data).map(k=>({ id:k, ...data[k] })).sort((a,b)=>a.createdAt - b.createdAt);
+    if(items.length === 0){ alert('Nenhum item visível para exportar.'); return; }
+    // Build simple .doc (Word accepts simple text or HTML in a .doc blob)
+    let docHtml = '<html><head><meta charset="utf-8"></head><body>';
+    docHtml += `<h1>${NAV.find(n=>n.id===current).label}${currentSub? ' — ' + currentSub : ''}</h1>`;
+    items.forEach(it=>{
+      const date = new Date(it.createdAt).toLocaleString();
+      docHtml += `<h2 style="color:#2f7a4a">${escapeHtml(it.title)}</h2>`;
+      docHtml += `<div style="color:#555;font-size:12px">${escapeHtml(date)}</div>`;
+      docHtml += `<p>${escapeHtml(it.body).replace(/\n/g,'<br>')}</p><hr/>`;
+    });
+    docHtml += '</body></html>';
+    const blob = new Blob([docHtml], { type: 'application/msword' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `caderno_${current}${currentSub? '_' + slug(currentSub): ''}.doc`;
+    a.click();
+  }, { onlyOnce: true });
+});
+
+/* utility to escape HTML for doc export */
+function escapeHtml(str){
+  if(!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* refresh button */
+refreshBtn.addEventListener('click', ()=> loadVisibleList());
+
+/* initial population */
+populateMainSelects();
+showView('editor');
+
+/* load visible list whenever selection changes (we already bind changes to selects) */
+mainSelect.addEventListener('change', ()=>{ loadVisibleList(); });
+subSelect.addEventListener('change', ()=>{ loadVisibleList(); });
+mainSelectList.addEventListener('change', ()=>{ loadVisibleList(); });
+subSelectList.addEventListener('change', ()=>{ loadVisibleList(); });
+
+/* ensure list updated on initial load for default selection */
+loadVisibleList();
+
+</script>
+</body>
+</html>
